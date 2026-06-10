@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPRCAS Login</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+    }
+
+    .login-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        width: 380px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+        width: 180px;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #1e3c72;
+        margin-bottom: 20px;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #2a5298;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #1e3c72;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2a5298;
+    }
+
+    .footer {
+        margin-top: 15px;
+        font-size: 13px;
+        color: #666;
+    }
+
+    #message {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- Logo -->
+    <img src="kprcas-logo.png" alt="KPRCAS Logo" class="logo">
+
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div id="message"></div>
+    </form>
+
+    <div class="footer">
+        KPR College of Arts Science and Research
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "12345") {
+        document.getElementById("message").style.color = "green";
+        document.getElementById("message").innerText = "Login Successful!";
+    } else {
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerText = "Invalid Username or Password";
+    }
+});
+</script>
+
+</body>
+</html>
